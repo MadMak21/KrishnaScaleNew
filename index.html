@@ -7,22 +7,41 @@
     <title>Krishna Scale</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="author" content="Krishna Scale" />
-    <link rel="preload" href="/loader.webp" as="image" />
     <style>
       body{margin:0;background:#090909}
       #boot{position:fixed;inset:0;z-index:99999;background:#090909;display:grid;align-content:center;justify-items:center;color:#ff8735;font:bold 12px system-ui;letter-spacing:2px}
-      #boot{animation:reveal 0s 3s forwards}
-      @keyframes reveal{to{visibility:hidden}}
       #boot img{width:min(90vw,384px);height:auto}
+      #boot[hidden]{display:none}
+      @media(prefers-reduced-motion:reduce){#boot img{display:none}}
     </style>
   </head>
   <body>
-    <div id="boot" role="status">
-        <img src="/loader.webp" width="384" height="216" alt="" fetchpriority="high" />
-        LOADING KRISHNA SCALE…
-      </div>
+    <div id="boot" role="status" hidden>
+      <img width="384" height="216" alt="" />
+      LOADING KRISHNA SCALE…
+    </div>
+    <script>
+      (() => {
+        const boot = document.getElementById("boot");
+        // Fast visits never request the animation. Expose the static page if a script fails.
+        const show = setTimeout(() => {
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            boot.querySelector("img").src = "/loader.webp";
+          }
+          boot.hidden = false;
+        }, 450);
+        const fallback = setTimeout(finish, 6000);
+        function finish() {
+          clearTimeout(show);
+          clearTimeout(fallback);
+          boot.remove();
+        }
+        document.addEventListener("site-ready", finish, { once: true });
+        window.addEventListener("pageshow", event => { if (event.persisted) finish(); });
+      })();
+    </script>
     <div id="root"></div>
-    <noscript><style>#boot{display:none}</style>Krishna Scale, Bharuch • <a style="color:white" href="tel:+919033621801">Call +91 90336 21801</a></noscript>
+    <noscript>Krishna Scale, Bharuch • <a style="color:white" href="tel:+919033621801">Call +91 90336 21801</a></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

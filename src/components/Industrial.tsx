@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowUpRight, MapPin, Phone, Truck, Weight, Wrench } from "lucide-react";
+import { CustomDiagram, OfferBanner } from "./OfferBanner";
+import { ArrowRight, ArrowUpRight, MapPin, Phone, Truck, Weight, Ruler } from "lucide-react";
 import { business, localized, pages, type Page } from "../lib/industrial";
 import type { ProductData, ContactInfo } from "../store/adminStore";
 
@@ -16,10 +17,7 @@ export function Industrial({
   onQuote?: (id: string) => void;
 }) {
   const tr = localized(lang);
-  const info = pages[page];
   const number = contact?.phoneDisplay || business.phone;
-  const project =
-    page === "bridge" ? "truck-project" : page === "scales" ? "platform-project" : "bulk-project";
   const quote = tr(["Request a quote", "भाव पूछें", "ભાવ મેળવો"]);
   const actions = [
     {
@@ -43,14 +41,14 @@ export function Industrial({
       href: pages.bridge.path,
     },
     {
-      title: tr(["Service & repair", "सर्विस और मरम्मत", "સર્વિસ અને રિપેર"]),
+      title: tr(["Custom scales", "कस्टम तराजू", "કસ્ટમ કાંટા"]),
       text: tr([
-        "Calibration, repairs & AMC",
-        "कैलिब्रेशन, मरम्मत और AMC",
-        "કેલિબ્રેશન, રિપેર અને AMC",
+        "Built to your size and capacity",
+        "आपके माप और क्षमता के अनुसार",
+        "તમારા માપ અને ક્ષમતા મુજબ",
       ]),
-      Icon: Wrench,
-      href: "/#service",
+      Icon: Ruler,
+      href: pages.custom.path,
     },
   ];
   const enquiry = (id: string) =>
@@ -70,10 +68,18 @@ export function Industrial({
 
   const crane = products.find((p) => p.slug === "heavy-duty");
   const tabletop = products.find((p) => p.slug === "table-top");
-  return (
-    <main className="industrial">
-      <section className={"mast " + page + " " + (page === "scales" ? "scale-mast" : "")}>
-        {page === "home" ? (
+  const renderSlide = (offer: Page) => {
+    const info = pages[offer];
+    const project = {
+      home: "bulk-project",
+      bridge: "truck-project",
+      custom: "custom-project",
+      scales: "platform-project",
+    }[offer];
+    const Heading = offer === page ? "h1" : "h2";
+    return (
+      <section className={"mast " + offer + " " + (offer === "scales" ? "scale-mast" : "")}>
+        {offer === "home" ? (
           <div className="showcase">
             <div className="studio">
               <a href={pages.scales.path} className="platform">
@@ -109,7 +115,9 @@ export function Industrial({
               )}
             </div>
           </div>
-        ) : page === "scales" && crane ? (
+        ) : offer === "custom" ? (
+          <CustomDiagram lang={lang} />
+        ) : offer === "scales" && crane ? (
           <img className="mast-photo" src={crane.img} alt={crane.translations.en.name} />
         ) : (
           <img
@@ -119,7 +127,7 @@ export function Industrial({
             src="/weighbridge-1440.webp"
             srcSet="/weighbridge-720.webp 720w, /weighbridge-1440.webp 1440w"
             sizes="(max-width:780px) 100vw, 65vw"
-            fetchPriority="high"
+            fetchPriority={page === "home" ? "low" : "high"}
             alt="Illustration of a truck on an industrial weighbridge"
           />
         )}
@@ -128,24 +136,38 @@ export function Industrial({
             <span />
             {tr(["Bharuch, Gujarat", "भरूच, गुजरात", "ભરૂચ, ગુજરાત"])}
           </div>
-          <h1>
+          <Heading className="headline">
             {tr(info.heading)}
             <br />
             <em>{tr(info.second)}</em>
-          </h1>
+          </Heading>
           <p>{tr(info.intro)}</p>
           <div className="actions">
             <a {...enquiry(project)} className="action">
               {quote}
               <ArrowRight size={19} />
             </a>
-            <a className="action outline" href={"tel:" + number.replace(/[^+0-9]/g, "")}>
-              <Phone size={17} />
-              {number}
-            </a>
+            {page === "home" ? (
+              <a className="action outline" href={offer === "home" ? "#explore" : info.path}>
+                {offer === "home"
+                  ? tr(["View products", "उत्पाद देखें", "ઉત્પાદનો જુઓ"])
+                  : tr(["View details", "जानकारी देखें", "વિગતો જુઓ"])}
+                <ArrowUpRight size={18} />
+              </a>
+            ) : (
+              <a className="action outline" href={"tel:" + number.replace(/[^+0-9]/g, "")}>
+                <Phone size={17} />
+                {number}
+              </a>
+            )}
           </div>
         </div>
       </section>
+    );
+  };
+  return (
+    <main className="industrial">
+      {page === "home" ? <OfferBanner lang={lang} renderSlide={renderSlide} /> : renderSlide(page)}
       {page === "home" ? (
         <div className="solutions">
           <div className="wrap">

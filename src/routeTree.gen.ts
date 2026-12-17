@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WeighbridgesRouteImport } from './routes/weighbridges'
 import { Route as HeavyDutyScalesRouteImport } from './routes/heavy-duty-scales'
+import { Route as CustomWeighingScalesRouteImport } from './routes/custom-weighing-scales'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
@@ -23,6 +24,11 @@ const WeighbridgesRoute = WeighbridgesRouteImport.update({
 const HeavyDutyScalesRoute = HeavyDutyScalesRouteImport.update({
   id: '/heavy-duty-scales',
   path: '/heavy-duty-scales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomWeighingScalesRoute = CustomWeighingScalesRouteImport.update({
+  id: '/custom-weighing-scales',
+  path: '/custom-weighing-scales',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -44,6 +50,7 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/custom-weighing-scales': typeof CustomWeighingScalesRoute
   '/heavy-duty-scales': typeof HeavyDutyScalesRoute
   '/weighbridges': typeof WeighbridgesRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/custom-weighing-scales': typeof CustomWeighingScalesRoute
   '/heavy-duty-scales': typeof HeavyDutyScalesRoute
   '/weighbridges': typeof WeighbridgesRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -59,6 +67,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/custom-weighing-scales': typeof CustomWeighingScalesRoute
   '/heavy-duty-scales': typeof HeavyDutyScalesRoute
   '/weighbridges': typeof WeighbridgesRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -68,6 +77,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/custom-weighing-scales'
     | '/heavy-duty-scales'
     | '/weighbridges'
     | '/products/$slug'
@@ -75,6 +85,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/custom-weighing-scales'
     | '/heavy-duty-scales'
     | '/weighbridges'
     | '/products/$slug'
@@ -82,6 +93,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/custom-weighing-scales'
     | '/heavy-duty-scales'
     | '/weighbridges'
     | '/products/$slug'
@@ -90,6 +102,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  CustomWeighingScalesRoute: typeof CustomWeighingScalesRoute
   HeavyDutyScalesRoute: typeof HeavyDutyScalesRoute
   WeighbridgesRoute: typeof WeighbridgesRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
@@ -109,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/heavy-duty-scales'
       fullPath: '/heavy-duty-scales'
       preLoaderRoute: typeof HeavyDutyScalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/custom-weighing-scales': {
+      id: '/custom-weighing-scales'
+      path: '/custom-weighing-scales'
+      fullPath: '/custom-weighing-scales'
+      preLoaderRoute: typeof CustomWeighingScalesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -138,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  CustomWeighingScalesRoute: CustomWeighingScalesRoute,
   HeavyDutyScalesRoute: HeavyDutyScalesRoute,
   WeighbridgesRoute: WeighbridgesRoute,
   ProductsSlugRoute: ProductsSlugRoute,

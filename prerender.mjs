@@ -14,6 +14,7 @@ const server = await createServer({
 });
 try {
   const { business: b, pages } = await server.ssrLoadModule("/src/lib/industrial.ts");
+  const { Navigation } = await server.ssrLoadModule("/src/components/Navigation.tsx");
   const { Industrial } = await server.ssrLoadModule("/src/components/Industrial.tsx");
   const { products } = await server.ssrLoadModule("/src/lib/data.ts");
   const manifest = JSON.parse(await readFile("dist/.vite/manifest.json", "utf8"));
@@ -73,11 +74,7 @@ try {
         "</script>",
     ].join("\n");
     const markup =
-      '<header class="top"><div class="wrap"><a class="brand" href="/">KRISHNA SCALE</a><a href="tel:+' +
-      b.whatsapp +
-      '">' +
-      b.phone +
-      "</a></div></header>" +
+      renderToStaticMarkup(h(Navigation, { path })) +
       body +
       '<footer class="foot" id="contact"><div class="wrap"><a href="mailto:' +
       b.email +
@@ -92,7 +89,7 @@ try {
   }
   for (const [page, info] of Object.entries(pages)) {
     const image =
-      page === "home"
+      page === "home" || page === "custom"
         ? "/platform-scale.webp"
         : page === "scales"
           ? products.find((p) => p.slug === "heavy-duty").img

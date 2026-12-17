@@ -11,13 +11,52 @@ export const pages = {
     path: "/",
     title: "Industrial & Retail Weighing Scales in Bharuch | Krishna Scale",
     description:
-      "Explore tabletop, hanging, platform and crane scales, weighbridges, repairs and calibration in Bharuch, Ankleshwar, Dahej, Palej and Vadodara, Gujarat.",
+      "Explore digital weighing scales, truck weighbridges and custom-built scales for shops and industry in Bharuch, Ankleshwar, Dahej and across Gujarat.",
     heading: ["Industrial & retail", "उद्योगों और दुकानों के लिए", "ઉદ્યોગો અને દુકાનો માટે"],
     second: ["weighing scales", "वजन के तराजू", "વજન કાંટા"],
     intro: [
-      "From compact tabletop scales to heavy-duty crane scales, find the right equipment for your shop, warehouse or factory. We also provide repairs and calibration across Gujarat.",
-      "दुकान, गोदाम या फैक्टरी के लिए टेबल टॉप से लेकर हेवी ड्यूटी क्रेन स्केल तक चुनें। पूरे गुजरात में मरम्मत और कैलिब्रेशन की सुविधा पाएं।",
-      "દુકાન, ગોડાઉન કે ફેક્ટરી માટે ટેબલ ટોપથી લઈને હેવી ડ્યુટી ક્રેન કાંટા સુધીની પસંદગી કરો. સમગ્ર ગુજરાતમાં રિપેર અને કેલિબ્રેશનની સુવિધા મેળવો.",
+      "Choose from tabletop, hanging and crane scales. We also supply truck weighbridges and build custom scales for your site.",
+      "टेबल टॉप, हैंगिंग और क्रेन स्केल चुनें। हम ट्रक वेब्रिज भी देते हैं और आपकी ज़रूरत के अनुसार तराजू बनाते हैं।",
+      "ટેબલ ટોપ, હેંગિંગ અને ક્રેન કાંટા પસંદ કરો. અમે ટ્રક વેબ્રિજ પણ આપીએ છીએ અને તમારી જરૂરિયાત મુજબ કાંટા બનાવીએ છીએ.",
+    ],
+  },
+  custom: {
+    path: "/custom-weighing-scales",
+    title: "Custom Weighing Scales in Bharuch, Gujarat | Krishna Scale",
+    description:
+      "Get a custom weighing scale built for your factory, warehouse or shop. Share the platform size, load capacity and site requirements for a quote in Gujarat.",
+    heading: ["Custom weighing", "आपकी ज़रूरत के", "તમારી જરૂર મુજબ"],
+    second: ["scales built to fit", "अनुसार तराजू", "કસ્ટમ વજન કાંટા"],
+    intro: [
+      "We build scales around what you weigh, how you load it and the space you have. Send us your dimensions and required capacity for a quote.",
+      "हम आपके माल, लोड करने के तरीके और उपलब्ध जगह के अनुसार तराजू बनाते हैं। भाव के लिए माप और क्षमता बताएं।",
+      "તમારા માલ, લોડ કરવાની રીત અને ઉપલબ્ધ જગ્યા મુજબ અમે કાંટા બનાવીએ છીએ. ભાવ માટે માપ અને ક્ષમતા જણાવો.",
+    ],
+    guide: [
+      [
+        ["Platform dimensions", "प्लेटफॉर्म का माप", "પ્લેટફોર્મનું માપ"],
+        [
+          "Measure the base of the largest item you need to weigh and the floor space available. A photo or sketch helps us understand the fit.",
+          "सबसे बड़े सामान के आधार और उपलब्ध जगह की लंबाई और चौड़ाई बताएं। फोटो या नक्शा भी भेज सकते हैं।",
+          "સૌથી મોટી વસ્તુના પાયા અને ઉપલબ્ધ જગ્યાની લંબાઈ અને પહોળાઈ જણાવો. ફોટો કે સ્કેચ પણ મોકલી શકો છો.",
+        ],
+      ],
+      [
+        ["Capacity and resolution", "क्षमता और माप का अंतर", "ક્ષમતા અને માપનો તફાવત"],
+        [
+          "Include the weight of the container or pallet in the maximum load. Tell us the smallest change in weight you need to read.",
+          "अधिकतम वजन में डिब्बे या पैलेट का वजन भी जोड़ें। वजन में कितना छोटा अंतर मापना है, यह बताएं।",
+          "મહત્તમ વજનમાં ડબ્બા કે પેલેટનું વજન પણ ઉમેરો. વજનમાં કેટલો નાનો તફાવત માપવો છે તે જણાવો.",
+        ],
+      ],
+      [
+        ["Loading and display", "लोडिंग और डिस्प्ले", "લોડિંગ અને ડિસ્પ્લે"],
+        [
+          "Tell us how goods reach the scale and where the operator reads the weight. Include any space restrictions, water exposure or dust at the site.",
+          "बताएं कि सामान कैसे रखा जाता है और वजन कहां से पढ़ना है। जगह की कमी, पानी या धूल की जानकारी भी दें।",
+          "માલ કેવી રીતે મૂકશો અને વજન ક્યાંથી વાંચશો તે જણાવો. જગ્યાની મર્યાદા, પાણી કે ધૂળ વિશે પણ જણાવો.",
+        ],
+      ],
     ],
   },
   bridge: {
@@ -104,6 +143,7 @@ export function localized(lang: string) {
   return (words: string[]) => words[lang === "hi" ? 1 : lang === "gu" ? 2 : 0] || words[0];
 }
 export const projects = [
+  { id: "custom-project", name: ["Custom weighing scale", "कस्टम तराजू", "કસ્ટમ વજન કાંટો"] },
   { id: "truck-project", name: ["Truck weighbridge", "ट्रक वेब्रिज", "ટ્રક વેબ્રિજ"] },
   {
     id: "platform-project",

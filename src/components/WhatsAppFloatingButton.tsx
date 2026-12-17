@@ -7,7 +7,7 @@ export function WhatsAppFloatingButton() {
 
   const path = useLocation().pathname;
   if (path === "/admin" || path.startsWith("/products/")) return null;
-  const item = path === "/weighbridges" ? "a truck weighbridge" : path === "/heavy-duty-scales" ? "heavy-duty scales" : "industrial weighing equipment";
+  const item = path === "/custom-weighing-scales" ? "a custom weighing scale" : path === "/weighbridges" ? "a truck weighbridge" : path === "/heavy-duty-scales" ? "heavy-duty scales" : "industrial weighing equipment";
   return (
     <a
       href={`https://wa.me/${whatsappNumber}?text=Hi, I would like to inquire about ${item}. My site is in ...`}
