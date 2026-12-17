@@ -11,28 +11,31 @@
       body{margin:0;background:#090909}
       #boot{position:fixed;inset:0;z-index:99999;background:#090909;display:grid;align-content:center;justify-items:center;color:#ff8735;font:bold 12px system-ui;letter-spacing:2px}
       #boot img{width:min(90vw,384px);height:auto}
-      #boot[hidden]{display:none}
-      @media(prefers-reduced-motion:reduce){#boot img{display:none}}
+      #boot ~ #root{visibility:hidden}
     </style>
+    <noscript><style>#boot{display:none}#boot ~ #root{visibility:visible}</style></noscript>
   </head>
   <body>
-    <div id="boot" role="status" hidden>
-      <img width="384" height="216" alt="" />
+    <div id="boot" role="status">
+      <img src="/src/assets/loader-still.webp?inline" width="384" height="216" alt="" />
       LOADING KRISHNA SCALE…
     </div>
     <script>
       (() => {
         const boot = document.getElementById("boot");
-        // Fast visits never request the animation. Expose the static page if a script fails.
-        const show = setTimeout(() => {
-          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            boot.querySelector("img").src = "/loader.webp";
-          }
-          boot.hidden = false;
-        }, 450);
+        // The first frame ships with the HTML. Fast loads don't need the animation file.
+        const animate = setTimeout(() => {
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const animation = new Image();
+          animation.onload = () => {
+            if (boot.isConnected) boot.querySelector("img").src = animation.src;
+          };
+          animation.src = "/loader.webp";
+        }, 150);
+        // Leave the static content accessible if the application fails to start.
         const fallback = setTimeout(finish, 6000);
         function finish() {
-          clearTimeout(show);
+          clearTimeout(animate);
           clearTimeout(fallback);
           boot.remove();
         }

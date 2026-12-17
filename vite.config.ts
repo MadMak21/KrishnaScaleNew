@@ -13,10 +13,16 @@ export default defineConfig({
       transformIndexHtml: {
         order: "post",
         handler(html) {
-          // Let the inline loader paint before the application stylesheet arrives.
-          const css = html.match(/<link rel="stylesheet"[^>]+>/g) || [];
-          for (const link of css) html = html.replace(link, "");
-          return html.replace("</body>", css.join("\n") + "</body>");
+          // Start downloading CSS in the head. It blocks the page, but not the inline loader.
+          const styles: string[] = [];
+          const withPreloads = html.replace(/<link rel="stylesheet"[^>]+>/g, (link) => {
+            styles.push(link);
+            return link.replace('rel="stylesheet"', 'rel="preload" as="style"');
+          });
+          return withPreloads.replace(
+            '<div id="root">',
+            () => styles.join("\n") + '\n    <div id="root">',
+          );
         },
       },
     },

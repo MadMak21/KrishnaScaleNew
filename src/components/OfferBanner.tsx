@@ -20,7 +20,7 @@ export function OfferBanner({
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
-  const [hovering, setHovering] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const start = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -38,14 +38,13 @@ export function OfferBanner({
   }, []);
 
   useEffect(() => {
-    if (!ready || paused || hovering) return;
-    const timer = window.setInterval(() => setActive((i) => (i + 1) % offers.length), 6500);
-    return () => window.clearInterval(timer);
-  }, [ready, paused, hovering]);
+    if (!ready || paused || keyboardFocus) return;
+    const timer = window.setTimeout(() => setActive((active + 1) % offers.length), 5000);
+    return () => window.clearTimeout(timer);
+  }, [active, ready, paused, keyboardFocus]);
 
   function select(index: number) {
     setActive((index + offers.length) % offers.length);
-    setPaused(true);
   }
 
   return (
@@ -81,11 +80,8 @@ export function OfferBanner({
       <div
         className="offers"
         aria-live={paused ? "polite" : "off"}
-        onFocusCapture={() => setPaused(true)}
-        onPointerOver={(e) => {
-          if (e.pointerType === "mouse") setHovering((e.target as Element).closest("a") !== null);
-        }}
-        onPointerLeave={() => setHovering(false)}
+        onFocusCapture={(e) => setKeyboardFocus(e.target.matches(":focus-visible"))}
+        onBlurCapture={() => setKeyboardFocus(false)}
         onTouchStart={(e) => {
           const t = e.touches[0];
           start.current = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
