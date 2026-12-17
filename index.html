@@ -9,33 +9,28 @@
     <meta name="author" content="Krishna Scale" />
     <style>
       body{margin:0;background:#090909}
-      #boot{position:fixed;inset:0;z-index:99999;background:#090909;display:grid;align-content:center;justify-items:center;color:#ff8735;font:bold 12px system-ui;letter-spacing:2px}
-      #boot img{width:min(90vw,384px);height:auto}
+      html:has(#boot),body:has(#boot){overflow:hidden;overscroll-behavior:none}
+      #boot{position:fixed;overflow:hidden;inset:0;z-index:99999;background:#090909;display:grid;align-content:center;justify-items:center;color:#ff8735;font:bold 12px system-ui;letter-spacing:2px}
+      #boot img{display:block;width:min(44vw,62vh,144px);height:auto;margin:0 auto 18px}
+      #boot{text-align:center;line-height:1.4;overflow-wrap:anywhere}
       #boot ~ #root{visibility:hidden}
     </style>
-    <noscript><style>#boot{display:none}#boot ~ #root{visibility:visible}</style></noscript>
+    <noscript><style>html:has(#boot),body:has(#boot){overflow:auto;overscroll-behavior:auto}#boot{display:none}#boot ~ #root{visibility:visible}</style></noscript>
   </head>
   <body>
     <div id="boot" role="status">
-      <img src="/src/assets/loader-still.webp?inline" width="384" height="216" alt="" />
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="/src/assets/loader-still.webp?inline" />
+        <img src="/src/assets/loader-loop.webp?inline" width="144" height="174" alt="" />
+      </picture>
       LOADING KRISHNA SCALE…
     </div>
     <script>
       (() => {
         const boot = document.getElementById("boot");
-        // The first frame ships with the HTML. Fast loads don't need the animation file.
-        const animate = setTimeout(() => {
-          if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          const animation = new Image();
-          animation.onload = () => {
-            if (boot.isConnected) boot.querySelector("img").src = animation.src;
-          };
-          animation.src = "/loader.webp";
-        }, 150);
         // Leave the static content accessible if the application fails to start.
         const fallback = setTimeout(finish, 6000);
         function finish() {
-          clearTimeout(animate);
           clearTimeout(fallback);
           boot.remove();
         }
