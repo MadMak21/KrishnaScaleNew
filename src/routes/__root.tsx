@@ -83,7 +83,8 @@ function RootComponent() {
 
   useEffect(() => {
     document.getElementById("boot")?.remove();
-    void loadSettings();
+    if (!useAdminStore.getState().isLoaded) void loadSettings();
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, [loadSettings]);
 
   return (

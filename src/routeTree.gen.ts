@@ -9,10 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WeighbridgesRouteImport } from './routes/weighbridges'
+import { Route as HeavyDutyScalesRouteImport } from './routes/heavy-duty-scales'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 
+const WeighbridgesRoute = WeighbridgesRouteImport.update({
+  id: '/weighbridges',
+  path: '/weighbridges',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HeavyDutyScalesRoute = HeavyDutyScalesRouteImport.update({
+  id: '/heavy-duty-scales',
+  path: '/heavy-duty-scales',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -32,35 +44,73 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/heavy-duty-scales': typeof HeavyDutyScalesRoute
+  '/weighbridges': typeof WeighbridgesRoute
   '/products/$slug': typeof ProductsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/heavy-duty-scales': typeof HeavyDutyScalesRoute
+  '/weighbridges': typeof WeighbridgesRoute
   '/products/$slug': typeof ProductsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/heavy-duty-scales': typeof HeavyDutyScalesRoute
+  '/weighbridges': typeof WeighbridgesRoute
   '/products/$slug': typeof ProductsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/products/$slug'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/heavy-duty-scales'
+    | '/weighbridges'
+    | '/products/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/products/$slug'
-  id: '__root__' | '/' | '/admin' | '/products/$slug'
+  to:
+    | '/'
+    | '/admin'
+    | '/heavy-duty-scales'
+    | '/weighbridges'
+    | '/products/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/heavy-duty-scales'
+    | '/weighbridges'
+    | '/products/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  HeavyDutyScalesRoute: typeof HeavyDutyScalesRoute
+  WeighbridgesRoute: typeof WeighbridgesRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/weighbridges': {
+      id: '/weighbridges'
+      path: '/weighbridges'
+      fullPath: '/weighbridges'
+      preLoaderRoute: typeof WeighbridgesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/heavy-duty-scales': {
+      id: '/heavy-duty-scales'
+      path: '/heavy-duty-scales'
+      fullPath: '/heavy-duty-scales'
+      preLoaderRoute: typeof HeavyDutyScalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin': {
       id: '/admin'
       path: '/admin'
@@ -88,6 +138,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  HeavyDutyScalesRoute: HeavyDutyScalesRoute,
+  WeighbridgesRoute: WeighbridgesRoute,
   ProductsSlugRoute: ProductsSlugRoute,
 }
 export const routeTree = rootRouteImport

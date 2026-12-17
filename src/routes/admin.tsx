@@ -211,9 +211,9 @@ function AdminPage() {
         {/* 4. PRODUCT VISIBILITY */}
         {/* ═══════════════════════════════════════════ */}
         <section className="bg-black/30 p-6 md:p-8 rounded-2xl border border-white/10">
-          <h2 className="text-2xl font-bold mb-2 text-green-400">Top Hero Spotlight & Homepage Visibility</h2>
-          <p className="text-sm font-semibold text-yellow-400 mb-2">Controls the main Top Spotlight Banner, the Switch Product Preview thumbnail strip, and the homepage product grids.</p>
-          <p className="text-xs text-gray-400 mb-6">Toggle off any products you wish to completely hide from the main top banner and the website's explore lists.</p>
+          <h2 className="text-2xl font-bold mb-2 text-green-400">Catalogue visibility</h2>
+          <p className="text-sm font-semibold text-yellow-400 mb-2">Controls the product grids and enquiry list.</p>
+          <p className="text-xs text-gray-400 mb-6">Toggle off any products you wish to completely hide from the website’s catalogue.</p>
           <div className="flex flex-wrap gap-4">
             {storeProducts.map(p => {
               const isVisible = settings.visibleProducts.includes(p.slug);

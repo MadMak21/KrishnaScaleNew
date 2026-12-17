@@ -4,7 +4,15 @@ import miniBodyScale from '@/assets/products/miniBodyScale.webp';
 import heavyDutyScale from '@/assets/products/heavyDutyScale.webp';
 import hangingOrange from '@/assets/products/hangingOrange.webp';
 
-export const products = [
+interface ScaleSpecs {
+  accuracy?: string;
+  material?: string;
+  displayType?: string;
+  batteryBackup?: string;
+  warranty?: string;
+}
+
+const catalogue = [
   {
     id: "hanging-scale",
     img: hangingScale,
@@ -80,7 +88,7 @@ export const products = [
         tag: "PRECISION",
         sub: "COMPACT SCALE FOR SMALL ITEMS",
         description: "Our micro SS scales are designed for extreme precision. Ideal for jewellery, spices, and small hardware parts.",
-        features: ["Micro-gram accuracy", "Wind shield included", "Easy calibration", "Battery backup"],
+        features: ["Easy calibration", "Battery backup"],
         capacity: "1kg - 10kg"
       },
       hi: {
@@ -88,7 +96,7 @@ export const products = [
         tag: "सटीकता",
         sub: "छोटी वस्तुओं के लिए कॉम्पैक्ट स्केल",
         description: "हमारे माइक्रो SS स्केल अत्यधिक सटीकता के लिए डिज़ाइन किए गए हैं। आभूषण, मसालों और छोटे हार्डवेयर भागों के लिए आदर्श।",
-        features: ["माइक्रोग्राम सटीकता", "विंड शील्ड शामिल", "आसान अंशांकन", "बैटरी बैकअप"],
+        features: ["आसान अंशांकन", "बैटरी बैकअप"],
         capacity: "1kg - 10kg"
       },
       gu: {
@@ -96,7 +104,7 @@ export const products = [
         tag: "ચોકસાઇ",
         sub: "નાની વસ્તુઓ માટે કોમ્પેક્ટ સ્કેલ",
         description: "અમારા માઇક્રો SS સ્કેલ અત્યંત ચોકસાઈ માટે ડિઝાઇન કરવામાં આવ્યા છે. દાગીના, મસાલા અને નાના હાર્ડવેર ભાગો માટે આદર્શ.",
-        features: ["માઇક્રોગ્રામ ચોકસાઈ", "વિન્ડ શિલ્ડ શામેલ છે", "સરળ કેલિબ્રેશન", "બેટરી બેકઅપ"],
+        features: ["સરળ કેલિબ્રેશન", "બેટરી બેકઅપ"],
         capacity: "1kg - 10kg"
       }
     }
@@ -166,5 +174,7 @@ export const products = [
     }
   }
 ];
+
+export const products: ((typeof catalogue)[number] & { specs?: ScaleSpecs })[] = catalogue;
 
 export const categories = ["HANGING SCALES", "TABLE TOP SCALES", "PLATFORM SCALES", "MINI BODY SCALES", "CRANE SCALES"];

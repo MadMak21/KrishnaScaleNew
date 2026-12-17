@@ -1,33 +1,16 @@
 import { useAdminStore } from "@/store/adminStore";
-import { useEffect, useState } from "react";
+import { useLocation } from "@tanstack/react-router";
 
 export function WhatsAppFloatingButton() {
   const { settings } = useAdminStore();
   const whatsappNumber = settings?.contactInfo?.whatsappNumber || "919033621801";
 
-  const [isProductPage, setIsProductPage] = useState(false);
-
-  useEffect(() => {
-    const checkPath = () => {
-      setIsProductPage(window.location.pathname.includes('/products/'));
-    };
-    checkPath();
-
-    // Listen to client-side routing state changes
-    window.addEventListener('popstate', checkPath);
-    
-    const observer = new MutationObserver(checkPath);
-    observer.observe(document.body, { childList: true, subtree: true });
-
-    return () => {
-      window.removeEventListener('popstate', checkPath);
-      observer.disconnect();
-    };
-  }, []);
-
+  const path = useLocation().pathname;
+  if (path === "/admin" || path.startsWith("/products/")) return null;
+  const item = path === "/weighbridges" ? "a truck weighbridge" : path === "/heavy-duty-scales" ? "heavy-duty scales" : "industrial weighing equipment";
   return (
     <a
-      href={`https://wa.me/${whatsappNumber}?text=Hi, I would like to inquire about digital weighing scales.`}
+      href={`https://wa.me/${whatsappNumber}?text=Hi, I would like to inquire about ${item}. My site is in ...`}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 bg-[#25D366] hover:bg-[#20ba5a] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"

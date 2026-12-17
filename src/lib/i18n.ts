@@ -103,6 +103,7 @@ const resources = {
       "EXPLORE MORE": "और देखें",
       "Switch Product": "उत्पाद बदलें ▶",
       "EXPLORE": "और देखें ▶",
+      "Weighbridges": "वेब्रिज",
       "KRISHNA SCALE": "कृष्णा स्केल",
       "HOME": "होम",
       "PRODUCTS": "उत्पाद",
@@ -193,6 +194,7 @@ const resources = {
       "EXPLORE MORE": "વધુ જુઓ",
       "Switch Product": "ઉત્પાદન બદલો ▶",
       "EXPLORE": "વધુ જુઓ ▶",
+      "Weighbridges": "વેબ્રિજ",
       "KRISHNA SCALE": "કૃષ્ણા સ્કેલ",
       "HOME": "હોમ",
       "PRODUCTS": "ઉત્પાદનો",
@@ -287,7 +289,9 @@ i18n
     }
   });
 
+document.documentElement.lang = savedLanguage;
 i18n.on('languageChanged', (lng) => {
+  document.documentElement.lang = lng;
   localStorage.setItem('krishna_language', lng);
 });
 

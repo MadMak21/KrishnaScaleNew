@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { products as defaultProducts, categories as defaultCategories } from '@/lib/data';
-import { supabase } from '@/lib/supabase';
+import { business } from '@/lib/industrial';
 
 /* ── Types ── */
 
@@ -19,7 +19,7 @@ export interface Settings {
   products: typeof defaultProducts;
   categories: typeof defaultCategories;
   visibleProducts: string[];
-  bannerSlides: { image?: string; text: string }[];
+  bannerSlides: { id?: string; image?: string; text: string }[];
   exploreConfig: Record<string, { relatedProducts: string[], galleryImagesCount: number }>;
 }
 
@@ -47,11 +47,11 @@ export interface AdminStore {
   removeProduct: (slug: string) => Promise<void>;
 }
 
-export const INQUIRY_EMAIL = "krishnascale@gmail.com";
+export const INQUIRY_EMAIL = business.email;
 
 // Old Supabase snapshots can override the contact defaults.
 function inquiryAddress(value?: string) {
-  const email = value?.trim();
+  const email = typeof value === "string" ? value.trim() : "";
   if (!email || /^sales@krishnascale(?:\.(?:in|com))?$/i.test(email) ||
       !/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) return INQUIRY_EMAIL;
   return email;
@@ -61,9 +61,9 @@ const DEFAULT_SETTINGS: Settings = {
   siteTitle: "Krishna Scale",
   heroText: "Precision Industrial Weighing Solutions",
   contactInfo: {
-    whatsappNumber: "919033621801",
+    whatsappNumber: business.whatsapp,
     inquiryEmail: INQUIRY_EMAIL,
-    phoneDisplay: "+91 90336 21801"
+    phoneDisplay: business.phone
   },
   products: defaultProducts,
   categories: defaultCategories,
@@ -72,7 +72,7 @@ const DEFAULT_SETTINGS: Settings = {
     { text: "HEAVY DUTY PLATFORMS" },
     { text: "PRECISION CALIBRATION" },
     { text: "INDUSTRIAL GRADE" },
-    { text: "100% ACCURACY ASSURED" }
+    { text: "ANNUAL MAINTENANCE" }
   ],
   exploreConfig: {}
 };
@@ -104,10 +104,12 @@ export const useAdminStore = create<AdminStore>((set, get) => ({
   loadSettings: async () => {
     // Fetch from Supabase directly since supabase.ts handles credentials
     try {
+      const { supabase } = await import('@/lib/supabase');
       const { data, error } = await supabase
         .from('settings')
         .select('data')
         .eq('id', 'krishna-scale-admin')
+        .abortSignal(AbortSignal.timeout(8000))
         .single();
         
       if (error) {
@@ -144,6 +146,7 @@ export const useAdminStore = create<AdminStore>((set, get) => ({
     set({ settings: updated });
 
     try {
+      const { supabase } = await import('@/lib/supabase');
       const { error } = await supabase
         .from('settings')
         .upsert({ id: 'krishna-scale-admin', data: updated });

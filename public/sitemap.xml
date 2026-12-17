@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://krishnascale.in/</loc>
-    <lastmod>2026-05-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://krishnascale.in/admin</loc>
-    <lastmod>2026-05-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
+  <url><loc>https://krishnascale.in/</loc></url>
+  <url><loc>https://krishnascale.in/weighbridges</loc></url>
+  <url><loc>https://krishnascale.in/heavy-duty-scales</loc></url>
+  <url><loc>https://krishnascale.in/products/hanging-scale</loc></url>
+  <url><loc>https://krishnascale.in/products/table-top</loc></url>
+  <url><loc>https://krishnascale.in/products/mini-body</loc></url>
+  <url><loc>https://krishnascale.in/products/heavy-duty</loc></url>
+  <url><loc>https://krishnascale.in/products/hanging-orange</loc></url>
 </urlset>
