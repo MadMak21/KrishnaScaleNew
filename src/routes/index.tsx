@@ -89,7 +89,6 @@ function Index() {
 
   const contact = settings?.contactInfo || {
     whatsappNumber: '919033621801',
-    inquiryEmail: 'sales@krishnascale.in',
     phoneDisplay: '+91 90336 21801',
   };
 

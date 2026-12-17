@@ -1,8 +1,8 @@
-import hangingScale from '@/assets/products/IMG-20260510-WA0011.png';
-import tableTopScale from '@/assets/products/IMG-20260510-WA0008.png';
-import miniBodyScale from '@/assets/products/Mini (1).png';
-import heavyDutyScale from '@/assets/products/IMG-20260510-WA0005.png';
-import hangingOrange from '@/assets/products/IMG-20260510-WA0006.png';
+import hangingScale from '@/assets/products/hangingScale.webp';
+import tableTopScale from '@/assets/products/tableTopScale.webp';
+import miniBodyScale from '@/assets/products/miniBodyScale.webp';
+import heavyDutyScale from '@/assets/products/heavyDutyScale.webp';
+import hangingOrange from '@/assets/products/hangingOrange.webp';
 
 export const products = [
   {

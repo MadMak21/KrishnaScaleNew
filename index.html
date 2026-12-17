@@ -16,12 +16,20 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://krishnascale.in/" />
     <meta property="og:site_name" content="Krishna Scale" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/loader.webp" as="image" />
+    <style>
+      body{margin:0;background:#020817}
+      #boot{position:fixed;inset:0;z-index:99999;background:#020817;display:grid;align-content:center;justify-items:center;color:#ff8735;font:bold 12px system-ui;letter-spacing:2px}
+      #boot img{width:min(90vw,384px);height:auto}
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="boot" role="status">
+        <img src="/loader.webp" width="384" height="216" alt="" fetchpriority="high" />
+        LOADING KRISHNA SCALE…
+      </div>
+    <noscript><style>#boot{display:none}</style>Krishna Scale, Bharuch • <a style="color:white" href="tel:+919033621801">Call +91 90336 21801</a></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

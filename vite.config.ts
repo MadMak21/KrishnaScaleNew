@@ -6,7 +6,19 @@ import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
 
 export default defineConfig({
   plugins: [
-    TanStackRouterVite(),
+    TanStackRouterVite({ autoCodeSplitting: true }),
+    {
+      name: "early-loader",
+      transformIndexHtml: {
+        order: "post",
+        handler(html) {
+          // Let the inline loader paint before the application stylesheet arrives.
+          const css = html.match(/<link rel="stylesheet"[^>]+>/g) || [];
+          for (const link of css) html = html.replace(link, "");
+          return html.replace("</body>", css.join("\n") + "</body>");
+        },
+      },
+    },
     react(),
     tailwindcss(),
     tsconfigPaths(),

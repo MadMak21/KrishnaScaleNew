@@ -47,12 +47,22 @@ export interface AdminStore {
   removeProduct: (slug: string) => Promise<void>;
 }
 
+export const INQUIRY_EMAIL = "krishnascale@gmail.com";
+
+// Old Supabase snapshots can override the contact defaults.
+function inquiryAddress(value?: string) {
+  const email = value?.trim();
+  if (!email || /^sales@krishnascale(?:\.(?:in|com))?$/i.test(email) ||
+      !/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) return INQUIRY_EMAIL;
+  return email;
+}
+
 const DEFAULT_SETTINGS: Settings = {
   siteTitle: "Krishna Scale",
   heroText: "Precision Industrial Weighing Solutions",
   contactInfo: {
     whatsappNumber: "919033621801",
-    inquiryEmail: "sales@krishnascale.in",
+    inquiryEmail: INQUIRY_EMAIL,
     phoneDisplay: "+91 90336 21801"
   },
   products: defaultProducts,
@@ -105,7 +115,17 @@ export const useAdminStore = create<AdminStore>((set, get) => ({
       }
 
       if (data && data.data) {
-        set({ settings: { ...DEFAULT_SETTINGS, ...data.data }, isLoaded: true });
+        const contact = data.data.contactInfo;
+        set({
+          settings: {
+            ...DEFAULT_SETTINGS, ...data.data,
+            contactInfo: {
+              ...DEFAULT_SETTINGS.contactInfo, ...contact,
+              inquiryEmail: inquiryAddress(contact?.inquiryEmail),
+            },
+          },
+          isLoaded: true,
+        });
       } else {
         set({ settings: DEFAULT_SETTINGS, isLoaded: true });
       }

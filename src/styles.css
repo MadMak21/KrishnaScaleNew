@@ -55,7 +55,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("https://fonts.gstatic.com/s/intertight/v8/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjDw-qXg.woff2") format("woff2");
+  src: url("/inter-tight.woff2") format("woff2");
 }
 
 @layer base {

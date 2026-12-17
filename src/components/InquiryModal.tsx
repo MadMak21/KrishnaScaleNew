@@ -35,7 +35,7 @@ export function InquiryModal() {
       return;
     }
 
-    const emailTo = settings?.contactInfo?.inquiryEmail || "sales@krishnascale.in";
+    const emailTo = settings.contactInfo.inquiryEmail;
     const matchedProduct = productsList.find(p => p.slug === selectedProduct);
     const productName = selectedProduct === "others"
       ? "Other / Custom Weighing Scale"

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { useAdminStore, type ProductData } from "@/store/adminStore";
+import { INQUIRY_EMAIL, useAdminStore, type ProductData } from "@/store/adminStore";
 
 export const Route = createFileRoute("/admin")({
   component: AdminPage,
@@ -325,7 +325,7 @@ function SiteSettingsSection() {
           <input
             type="email" value={contact.inquiryEmail}
             onChange={(e) => updateContactInfo({ inquiryEmail: e.target.value })}
-            placeholder="sales@krishnascale.in"
+            placeholder={INQUIRY_EMAIL}
             className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white"
           />
         </div>
