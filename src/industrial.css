@@ -853,3 +853,14 @@ main a.pill-btn {
 @media (min-width: 781px) and (max-width: 1260px) {
   .split { padding-right: 54px; }
 }
+
+.bridge .mast-photo {
+  filter: brightness(0.59) saturate(0.54) contrast(1.07);
+}
+.bridge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #090909ce, transparent 32%, transparent 72%, #09090966);
+}
